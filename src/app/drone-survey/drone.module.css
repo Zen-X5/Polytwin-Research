@@ -50,4 +50,25 @@
   .contentGrid {
     grid-template-columns: 1fr;
   }
+  
+  .lifecycle {
+    overflow-x: auto;
+    padding-bottom: var(--spacing-md);
+  }
+  
+  .flow {
+    min-width: 320px;
+    padding: var(--spacing-md);
+  }
+  
+  .step {
+    font-size: 0.75rem;
+    padding: var(--spacing-sm);
+  }
+  
+  .stepData {
+    font-size: 0.7rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    width: 95%;
+  }
 }

@@ -12,12 +12,7 @@ export default function ContactButton() {
   }
 
   return (
-    <div style={{
-      position: "absolute",
-      top: "var(--spacing-xl)",
-      right: "var(--spacing-2xl)",
-      zIndex: 50
-    }}>
+    <div className="contact-button-wrapper">
       <Link 
         href="/contact"
         style={{
