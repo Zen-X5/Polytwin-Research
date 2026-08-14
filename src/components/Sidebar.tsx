@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState, useEffect } from 'react';
 import styles from './Sidebar.module.css';
 
 const navItems = [
@@ -27,28 +28,77 @@ const navItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Close sidebar on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // Prevent scrolling when sidebar is open on mobile
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => { document.body.style.overflow = 'unset'; };
+  }, [isOpen]);
 
   return (
-    <aside className={styles.sidebar}>
-      <div className={styles.header}>
-        <h2>PolyTwin</h2>
-        <p className={styles.subtitle}>Research Platform</p>
+    <>
+      {/* Mobile Top Header (only visible on mobile) */}
+      <div className={styles.mobileHeader}>
+        <div className={styles.mobileBrand}>
+          <strong>PolyTwin</strong> <span style={{opacity: 0.7, fontWeight: 300}}>Research</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          {pathname !== '/contact' && (
+            <Link href="/contact" className={styles.mobileContactBtn}>
+              <span style={{ fontSize: '1.2rem', lineHeight: 1 }}>&#9993;</span>
+            </Link>
+          )}
+          <button className={styles.hamburgerBtn} onClick={() => setIsOpen(true)} aria-label="Open menu">
+            &#9776;
+          </button>
+        </div>
       </div>
-      <nav className={styles.nav}>
-        <ul>
-          {navItems.map((item, index) => {
-            const isActive = pathname === item.path;
-            return (
-              <li key={item.name}>
-                <Link href={item.path} className={`${styles.navLink} ${isActive ? styles.active : ''}`}>
-                  <span className={styles.navNumber}>{(index + 1).toString().padStart(2, '0')}.</span>
-                  <span className={styles.navText}>{item.name}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </aside>
+
+      {/* Overlay background for mobile */}
+      <div 
+        className={`${styles.overlay} ${isOpen ? styles.overlayVisible : ''}`} 
+        onClick={() => setIsOpen(false)}
+      />
+
+      <aside className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ''}`}>
+        <div className={styles.header}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <div>
+              <h2>PolyTwin</h2>
+              <p className={styles.subtitle}>Research Platform</p>
+            </div>
+            <button className={styles.closeBtn} onClick={() => setIsOpen(false)} aria-label="Close menu">
+              &times;
+            </button>
+          </div>
+        </div>
+        
+        <nav className={styles.nav}>
+          <ul>
+            {navItems.map((item, index) => {
+              const isActive = pathname === item.path;
+              return (
+                <li key={item.name}>
+                  <Link href={item.path} className={`${styles.navLink} ${isActive ? styles.active : ''}`}>
+                    <span className={styles.navNumber}>{(index + 1).toString().padStart(2, '0')}.</span>
+                    <span className={styles.navText}>{item.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </aside>
+    </>
   );
 }

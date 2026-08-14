@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Sidebar from "@/components/Sidebar";
-import "./globals.css";
-
+import MobileWarningModal from "@/components/MobileWarningModal";
 import ContactButton from "@/components/ContactButton";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "PolyTwin Research",
@@ -18,6 +18,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <div className="app-container">
+          <MobileWarningModal />
           <Sidebar />
           <main className="main-content">
             <div className="main-content-inner" style={{ position: "relative" }}>
