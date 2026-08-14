@@ -1,0 +1,37 @@
+.diagramContainer {
+  background-color: var(--sidebar-bg);
+  padding: var(--spacing-2xl);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-weight: 500;
+}
+
+.callout {
+  padding: var(--spacing-xl);
+  background-color: var(--accent-light);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: 0 8px 8px 0;
+}
+
+.callout p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}

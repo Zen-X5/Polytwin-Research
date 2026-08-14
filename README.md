@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PolyTwin Research Platform
 
-## Getting Started
+PolyTwin is an experimental research platform designed to build a "Living Digital Twin" of a polyhouse (greenhouse) agricultural environment. 
 
-First, run the development server:
+This repository contains the interactive research documentation and simulation dashboard, which outlines the system architecture, methodology, and live protocols for linking physical environments to digital intelligence.
+
+## 🚀 Research Pillars
+
+The PolyTwin architecture connects the physical world to actionable intelligence through four key layers:
+
+1. **Observation & IoT Sensing:** Integration of drone imagery, telemetry, and distributed environmental sensors (Temperature, Humidity, Soil Moisture VWC, DLI).
+2. **AI & Vision Pipeline:** Transforming raw drone observation frames and pose data into structured spatial contexts (object detection, spatial extraction).
+3. **Digital Twin:** A continuously updated, machine-readable digital state of the polyhouse, fusing spatial data and environmental telemetry.
+4. **Decision Intelligence:** Utilizing the Digital Twin state for automated control (irrigation, ventilation) and crop recommendations.
+
+## 💻 Tech Stack
+
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **UI/Components:** React
+- **Styling:** CSS Modules / Vanilla CSS
+- **Deployment:** Vercel (Recommended)
+
+## 🛠️ Getting Started
+
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result. 
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📂 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/`: Contains all the Next.js routes and pages (Architecture, AI-Vision, Sensors, Drone Survey, etc.)
+- `src/components/`: Reusable React components (e.g., the global Navigation Sidebar)
+- `public/`: Static assets, including team photos and architecture diagrams.
 
-## Learn More
+## 👥 The Team (Logic Loop)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+PolyTwin is being developed by **Logic Loop**, an interdisciplinary research team:
+- **Rashel Akhter** - Backend & Data Layer
+- **Moumita Baishya** - Frontend & Dashboard
+- **Sahid Ahmed** - AI / Vision Research
+- **Bitopan Kalita** - ROS & IoT Simulation
